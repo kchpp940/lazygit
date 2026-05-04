@@ -445,6 +445,10 @@ func (self *FilesController) optimisticChange(nodes []*filetree.FileNode, optimi
 	return nil
 }
 
+func (self *FilesController) isFiltering() bool {
+	return self.context().IsFiltering() || self.context().GetStatusFilter() != filetree.DisplayAll
+}
+
 func (self *FilesController) pressWithLock(selectedNodes []*filetree.FileNode) error {
 	// Obtaining this lock because optimistic rendering requires us to mutate
 	// the files in our model.
@@ -459,10 +463,10 @@ func (self *FilesController) pressWithLock(selectedNodes []*filetree.FileNode) e
 		}
 	}
 
-	// When filtering, expand directory nodes to individual visible file paths
+	// When filtering (text or status), expand directory nodes to individual visible file paths
 	// so that only filtered files are staged/unstaged.
 	toPaths := func(nodes []*filetree.FileNode) []string {
-		if self.context().IsFiltering() {
+		if self.isFiltering() {
 			var paths []string
 			for _, node := range nodes {
 				_ = node.ForEachFile(func(file *models.File) error {
@@ -486,7 +490,7 @@ func (self *FilesController) pressWithLock(selectedNodes []*filetree.FileNode) e
 	if len(unstagedSelectedNodes) > 0 {
 		var extraArgs []string
 
-		if self.context().GetStatusFilter() == filetree.DisplayTracked {
+		if self.context().GetStatusFilter() == filetree.DisplayTracked && !self.isFiltering() {
 			extraArgs = []string{"-u"}
 		}
 
@@ -506,7 +510,7 @@ func (self *FilesController) pressWithLock(selectedNodes []*filetree.FileNode) e
 			return err
 		}
 
-		if self.context().IsFiltering() {
+		if self.isFiltering() {
 			// When filtering, only unstage visible files
 			if err := self.unstageFilteredFiles(selectedNodes); err != nil {
 				return err
@@ -548,10 +552,10 @@ func (self *FilesController) press(nodes []*filetree.FileNode) error {
 }
 
 // pathOverridesForDiff returns file paths to override the node's path in diff
-// commands when a text filter is active and the node is a directory. This
+// commands when a filter is active and the node is a directory. This
 // ensures the diff only shows filtered/visible files.
 func (self *FilesController) pathOverridesForDiff(node *filetree.FileNode) []string {
-	if !node.IsFile() && self.context().IsFiltering() {
+	if !node.IsFile() && self.isFiltering() {
 		var paths []string
 		_ = node.ForEachFile(func(file *models.File) error {
 			paths = append(paths, file.Path)
@@ -568,7 +572,7 @@ func (self *FilesController) unstageFilteredFiles(nodes []*filetree.FileNode) er
 	var trackedPaths, untrackedPaths []string
 	for _, node := range nodes {
 		_ = node.ForEachFile(func(file *models.File) error {
-			if file.Tracked || file.HasStagedChanges {
+			if file.Tracked {
 				trackedPaths = append(trackedPaths, file.Path)
 			} else {
 				untrackedPaths = append(untrackedPaths, file.Path)
@@ -734,8 +738,8 @@ func (self *FilesController) toggleStagedAllWithLock() error {
 			return err
 		}
 
-		if self.context().IsFiltering() {
-			// When filtering, only stage visible files
+		if self.isFiltering() {
+			// When filtering (text or status), only stage visible files
 			var paths []string
 			_ = root.ForEachFile(func(file *models.File) error {
 				paths = append(paths, file.Path)
@@ -757,8 +761,8 @@ func (self *FilesController) toggleStagedAllWithLock() error {
 			return err
 		}
 
-		if self.context().IsFiltering() {
-			// When filtering, only unstage visible files
+		if self.isFiltering() {
+			// When filtering (text or status), only unstage visible files
 			if err := self.unstageFilteredFiles([]*filetree.FileNode{root}); err != nil {
 				return err
 			}
