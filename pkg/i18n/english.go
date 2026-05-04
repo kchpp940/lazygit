@@ -464,13 +464,6 @@ type TranslationSet struct {
 	DiscardFileChangesTooltip             string
 	Cancel                                string
 	DiscardAllChanges                     string
-	BatchStagePreviewTitle                string
-	BatchStageFilesCount                  string
-	BatchStageUntrackedCount              string
-	BatchStageConflictsCount              string
-	BatchStageLinesChanged                string
-	BatchStageAll                         string
-	BatchStageNonConflictingOnly          string
 	DiscardUnstagedChanges                string
 	DiscardAllChangesToAllFiles           string
 	DiscardAnyUnstagedChanges             string
@@ -1596,13 +1589,6 @@ func EnglishTranslationSet() *TranslationSet {
 		DiscardChangesTitle:                  "Discard changes",
 		Cancel:                               "Cancel",
 		DiscardAllChanges:                    "Discard all changes",
-		BatchStagePreviewTitle:               "Stage selected items",
-		BatchStageFilesCount:                 "%d file(s) to stage",
-		BatchStageUntrackedCount:             "%d untracked file(s)",
-		BatchStageConflictsCount:             "%d file(s) with conflicts",
-		BatchStageLinesChanged:               "+%d / -%d lines",
-		BatchStageAll:                        "Stage all",
-		BatchStageNonConflictingOnly:         "Stage non-conflicting only",
 		DiscardUnstagedChanges:               "Discard unstaged changes",
 		DiscardAllChangesToAllFiles:          "Nuke working tree",
 		DiscardAnyUnstagedChanges:            "Discard unstaged changes",
