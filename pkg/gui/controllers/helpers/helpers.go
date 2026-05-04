@@ -17,27 +17,26 @@ type IGetContexts interface {
 }
 
 type Helpers struct {
-	Refs              *RefsHelper
-	Bisect            *BisectHelper
-	Suggestions       *SuggestionsHelper
-	Files             *FilesHelper
-	WorkingTree       *WorkingTreeHelper
-	BranchesHelper    *BranchesHelper
-	Tags              *TagsHelper
-	MergeAndRebase    *MergeAndRebaseHelper
-	MergeConflicts    *MergeConflictsHelper
-	CherryPick        *CherryPickHelper
-	Host              *HostHelper
-	PatchBuilding     *PatchBuildingHelper
-	Staging           *StagingHelper
-	GPG               *GpgHelper
-	Upstream          *UpstreamHelper
-	AmendHelper       *AmendHelper
-	FixupHelper       *FixupHelper
-	Commits           *CommitsHelper
-	SuspendResume     *SuspendResumeHelper
-	Snake             *SnakeHelper
-	StageOrchestrator *StageOrchestrator
+	Refs           *RefsHelper
+	Bisect         *BisectHelper
+	Suggestions    *SuggestionsHelper
+	Files          *FilesHelper
+	WorkingTree    *WorkingTreeHelper
+	BranchesHelper *BranchesHelper
+	Tags           *TagsHelper
+	MergeAndRebase *MergeAndRebaseHelper
+	MergeConflicts *MergeConflictsHelper
+	CherryPick     *CherryPickHelper
+	Host           *HostHelper
+	PatchBuilding  *PatchBuildingHelper
+	Staging        *StagingHelper
+	GPG            *GpgHelper
+	Upstream       *UpstreamHelper
+	AmendHelper    *AmendHelper
+	FixupHelper    *FixupHelper
+	Commits        *CommitsHelper
+	SuspendResume  *SuspendResumeHelper
+	Snake          *SnakeHelper
 	// lives in context package because our contexts need it to render to main
 	Diff              *DiffHelper
 	Repos             *ReposHelper
@@ -76,7 +75,6 @@ func NewStubHelpers() *Helpers {
 		FixupHelper:       &FixupHelper{},
 		Commits:           &CommitsHelper{},
 		Snake:             &SnakeHelper{},
-		StageOrchestrator: &StageOrchestrator{},
 		Diff:              &DiffHelper{},
 		Repos:             &ReposHelper{},
 		RecordDirectory:   &RecordDirectoryHelper{},

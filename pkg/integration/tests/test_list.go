@@ -230,6 +230,7 @@ var tests = []*components.IntegrationTest{
 	file.DiscardVariousChanges,
 	file.DiscardVariousChangesRangeSelect,
 	file.ExcludeWithoutInfoDir,
+	file.FilesPanelQualityCheck,
 	file.Gitignore,
 	file.GitignoreSpecialCharacters,
 	file.RememberCommitMessageAfterFail,
